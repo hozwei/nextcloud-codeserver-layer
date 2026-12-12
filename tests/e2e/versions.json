@@ -9,10 +9,10 @@
     }
   },
   "nextcloud": {
-    "tested": ["34.0.5", "35.0.2"]
+    "tested": ["34.0.7", "35.0.4"]
   },
   "craftsuiteLayer": {
-    "version": "0.5.1",
-    "sha256": "535bebb58aee3cbc34a3867c7122da73c106d631b9f7f10a7ff911e7b25f2f67"
+    "version": "0.8.3",
+    "sha256": "ede90f6da71f0e636f40f42d9ed499d45ad3517b5e1f7ee6bd8abdd04d3a63e0"
   }
 }

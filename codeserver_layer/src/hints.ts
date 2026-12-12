@@ -12,9 +12,11 @@
 //   cache of a folder's listing). Every WebDAV upload sets nc:upload_time to the server's time;
 //   getlastmodified takes the client's time (X-OC-MTime), and Nextcloud Text saves without an
 //   upload. Either counts.
-// - "open in Nextcloud Text" or "locked": Text locks a file while it is open there (as the app
-//   'text', with files_lock), and Nextcloud refuses an upload while the file is locked, except from
-//   the account that locked it as a user (files_lock lets it write, from any client).
+// - "open in Nextcloud Text" or "locked": Text locks a file while it is edited there (as the app
+//   'text', with files_lock: in Nextcloud 34 and up to 35.0.3 as long as it is open, from 35.0.4
+//   from the first change until five minutes after the last or until the editor closes), and
+//   Nextcloud refuses an upload while the file is locked, except from the account that locked it as
+//   a user (files_lock lets it write, from any client).
 // The times are compared with the Date header of the server's answer, not the browser's clock.
 // decide() has no DOM: the unit tests run it in Node.js.
 

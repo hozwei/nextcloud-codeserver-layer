@@ -407,8 +407,9 @@ account access the mount retries it, and then replaces the file. The warnings sa
   header of its answer), not the browser's; the upload time is the server's, the modification time
   can be that of the client that uploaded the file. A folder that changed within that window warns
   the same way before it opens. A file renamed or moved keeps its times and gets no warning.
-- **Locked.** Nextcloud Text locks a file while it is open there (with Nextcloud's files_lock app),
-  and so may a user. Nextcloud refuses a save while the file is locked, so the app warns, naming
+- **Locked.** Nextcloud Text locks a file while it is edited there (with Nextcloud's files_lock
+  app): in Nextcloud 34, and in 35 up to 35.0.3, as long as it is open; from 35.0.4 from the first
+  change until five minutes after the last one, or until it is closed. A user may lock a file too. Nextcloud refuses a save while the file is locked, so the app warns, naming
   Text or the lock's owner: in the code-server folder that Nextcloud refuses the save meanwhile,
   through account access that the save goes through once the lock ends and replaces the changes
   made meanwhile. A lock the user set (**Lock file** in Files) binds only other accounts: through
@@ -601,8 +602,8 @@ upload`).
 - **The app moves no files.** Saves in code-server reach Nextcloud with the sync client's next run,
   or a few seconds after the save through a mount; the warning before opening covers changes in
   Nextcloud only for its window.
-- **No editing in two places.** A file open in Nextcloud Text is locked; save it in code-server only
-  after closing it in Text.
+- **No editing in two places.** A file edited in Nextcloud Text is locked; save it in code-server
+  only after closing it in Text.
 - **A new tab each time,** and code-server's address shows the file's path (in the browser's history
   and the logs of a proxy in front of code-server).
 - **One code-server for everyone.** All users get the same code-server address, working-copy path

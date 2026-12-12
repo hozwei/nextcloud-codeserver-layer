@@ -4,9 +4,9 @@
 // The warnings before a file opens in code-server, which works on a synced copy:
 //   sync        a file changed moments ago warns that code-server may not have the change yet; not
 //               after the administrator's window
-//   locks       a file locked by another account (files_lock) and one open in Nextcloud Text,
-//               which locks it, warn; a lock of the user's own only binds a sync that signs in as
-//               another account
+//   locks       a file locked by another account (files_lock) and one being edited in Nextcloud
+//               Text, which locks it, warn; a lock of the user's own only binds a sync that signs in
+//               as another account
 //   intro       the first open in a browser explains why not to edit in Text and code-server at once
 //   slow check  when the check does not answer in time, the file opens anyway and Files says so
 
@@ -98,14 +98,19 @@ test('locks: a lock of another account, and Nextcloud Text\'s, warn first', asyn
     }
   });
 
-  await test.step('open in Nextcloud Text in another tab', async () => {
+  await test.step('edited in Nextcloud Text in another tab', async () => {
     const textContext = await browser.newContext();
     try {
       const textPage = await textContext.newPage();
       await login(textPage, USER);
       await openFolder(textPage, 'Projects/My App');
       await row(textPage, 'notes.md').locator('[data-cy-files-list-row-name-link]').click();
-      await expect(textPage.locator('#viewer [contenteditable="true"]').first(), 'Text has the file open').toBeVisible();
+      const editor = textPage.locator('#viewer [contenteditable="true"]').first();
+      await expect(editor, 'Text has the file open').toBeVisible();
+      // Text locks a file from its first change until five minutes after the last one, or until the
+      // editor closes (Nextcloud 35.0.4 on; before, and in 34, as soon as the file opens).
+      await editor.click();
+      await textPage.keyboard.type('Edited in Text. ');
       await expect.poll(async () => {
         await openFolder(page, 'Projects/My App');
         await row(page, 'notes.md').waitFor();

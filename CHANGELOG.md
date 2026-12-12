@@ -15,8 +15,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- CI tests Nextcloud 34.0.5 and 35.0.2 and the Craft Suite Layer 0.5.1 (`tests/e2e/versions.json`),
+- CI tests Nextcloud 34.0.7 and 35.0.4 and the Craft Suite Layer 0.8.3 (`tests/e2e/versions.json`),
   as the canary found them passing.
+- The end-to-end test of Nextcloud Text's lock types in Text before it opens the file in
+  code-server: from Nextcloud 35.0.4, Text locks a file only from its first change on (until five
+  minutes after the last one, or until the editor closes), no longer as soon as it opens (seen by
+  the canary). The app reads the lock as before.
 - The end-to-end tests wait 7 s instead of 3.5 s for a setting changed with `occ`: a request that
   loads lazy app config values can store Nextcloud's cached values again, the old ones with them,
   for another 3 s (seen with Nextcloud 35.0.2).
